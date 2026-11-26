@@ -1,0 +1,52 @@
+# IBKR stock bot template: example configuration.
+# Copy this file to config.toml and edit the copy (config.toml is ignored by git).
+# Relative paths start at the project folder.
+
+[connection]
+host = "127.0.0.1"
+port = 7497                          # 7497 TWS paper | 7496 TWS live | 4002 Gateway paper | 4001 Gateway live
+client_id = 101                      # unique per API application connected to the same TWS
+account = ""                         # empty = the only account of this login
+readonly = false                     # true only together with trading.dry_run = true
+connect_timeout_sec = 10
+reconnect_backoff_sec = [2, 5, 10]   # wait 2 s, 5 s, 10 s, then 10 s forever (no attempt limit)
+heartbeat_sec = 30                   # TWS must answer a time request this often, or the bot reconnects
+
+[trading]
+symbols = ["AAPL", "MSFT"]
+exchange = "SMART"
+primary_exchange = ""                # e.g. "NASDAQ" if a symbol is ambiguous
+currency = "USD"
+allow_live_account = false           # the bot refuses to run on a live account while this is false
+dry_run = true                       # true = log orders, send nothing (also: --dry-run)
+what_if_in_dry_run = true            # dry run asks IBKR for the margin impact and commission of each order
+order_type = "LMT"                   # "LMT" or "MKT"
+limit_offset_bps = 5                 # LMT: buy at last price + 0.05 %, sell at last price - 0.05 %
+order_timeout_sec = 120              # cancel orders that are not filled after this many seconds
+act_on_startup_signal = false        # false = wait for the first crossover after start-up
+entry_cutoff_min_before_close = 15   # no new entries in the last 15 minutes of the session (exits allowed)
+
+[risk]
+order_quantity = 10                  # shares held while the target is LONG
+max_position_shares = 100
+max_order_value = 5000               # in the stock's currency
+max_orders_per_day = 20
+
+[strategy]                           # demo strategy: SMA crossover on completed bars
+bar_size = "5 mins"                  # 1 min, 2 mins, 3 mins, 5 mins, 10 mins, 15 mins, 20 mins, 30 mins, 1 hour
+history_duration = "5 D"             # bars loaded at start-up (must cover slow_period bars)
+fast_period = 10
+slow_period = 30
+
+[files]
+control_file = "state/control.json"  # {"paused": true} stops new orders (the dashboard can write it)
+status_file = "state/status.json"    # written by the bot for dashboards and monitoring
+status_interval_sec = 5
+
+[logging]
+level = "INFO"
+folder = "logs"
+max_file_mb = 10                     # rotate the run's log file at this size
+backup_count = 5                     # rotated files kept per run
+keep_days = 14                       # delete log files older than this at start-up
+max_total_mb = 200                   # then delete the oldest files until the folder is below this
