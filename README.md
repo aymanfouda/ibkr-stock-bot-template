@@ -17,7 +17,7 @@ requests all data again after reconnecting.*
 > **Disclaimer.** This project is for education. It is not financial advice and not a
 > recommendation to buy or sell any security. Trading involves risk of loss. Run it on a
 > **paper account** first and read the code before you trust it with money. There is no
-> guarantee of any result, and you use it at your own risk. See [Disclaimer](#disclaimer).
+> guarantee of any result, and you use it at your own risk. Full text: [DISCLAIMER.md](DISCLAIMER.md).
 
 ## What it does
 
@@ -230,6 +230,17 @@ End to end against a TWS **paper** account (no mock broker):
 - Graceful stop (Ctrl+C and Ctrl+Break): clean disconnect and a final status file.
 - Invalid configs: clear messages and exit code 2.
 
+## Documentation
+
+| Guide | Contents |
+|---|---|
+| [Setup](docs/setup.md) | IBKR account, TWS / IB Gateway API settings, install, first dry run, paper orders |
+| [Configuration](docs/configuration.md) | every setting with type, default and meaning |
+| [How it works](docs/architecture.md) | modules, connection lifecycle, decision rules, status and control files |
+| [Running unattended](docs/operations.md) | systemd and Task Scheduler, exit codes, monitoring, pausing |
+| [Troubleshooting](docs/troubleshooting.md) | connection problems, IBKR message codes, why the bot is not trading |
+| [Disclaimer](DISCLAIMER.md) | full disclaimer |
+
 ## Related projects
 
 - [ibkr-stock-dashboard](https://github.com/aymanfouda/ibkr-stock-dashboard): read-only web dashboard for the account and this bot
@@ -249,6 +260,8 @@ loss or damage arising from its use.
 
 Interactive Brokers, IBKR, TWS and IB Gateway are trademarks of Interactive Brokers LLC. This
 project is not affiliated with, endorsed by or sponsored by Interactive Brokers.
+
+The full disclaimer is in [DISCLAIMER.md](DISCLAIMER.md).
 
 ## License
 

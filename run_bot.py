@@ -27,9 +27,12 @@ from stockbot.strategy import SmaCrossStrategy
 
 log = logging.getLogger(APP_NAME)
 
+DISCLAIMER = ("For education only, not financial advice. Trading involves risk of loss; use a paper "
+              "account first. Full text: DISCLAIMER.md")
+
 
 def parse_args(argv: Optional[Sequence[str]]) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="IBKR stock bot template. Paper trading first.")
+    parser = argparse.ArgumentParser(description="IBKR stock bot template. Paper trading first.", epilog=DISCLAIMER)
     parser.add_argument("--config", default="config.toml", help="TOML config file (default: config.toml)")
     parser.add_argument("--dry-run", action="store_true", help="log orders instead of sending them")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")

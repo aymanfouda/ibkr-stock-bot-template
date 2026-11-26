@@ -111,6 +111,8 @@ class TradingBot:
         log.info("%s %s | symbols %s | %s on %s bars | %s", APP_NAME, __version__, ", ".join(self._symbols),
                  self._strategy.describe(), cfg.strategy.bar_size,
                  "DRY RUN (no orders are sent)" if self._orders.dry_run else "ORDERS ENABLED")
+        log.info("For education only, not financial advice. Trading involves risk of loss; test on a paper "
+                 "account first (see DISCLAIMER.md).")
         self._control.refresh()
         stop = asyncio.Event()
         connection = asyncio.create_task(self._connection.run(stop), name="connection")
