@@ -33,7 +33,9 @@ WHAT_IF_TIMEOUT_SEC = 10.0
 def limit_price(intent: OrderIntent, offset_bps: float, min_tick: float) -> float:
     """Reference price moved by ``offset_bps`` (up for buys, down for sells), rounded to the tick.
 
-    Buys round down and sells round up, so the price never goes past the allowed offset.
+    A positive offset makes the order marketable (it crosses the spread); a negative one places a
+    passive order that waits for the price to come to it. Buys round down and sells round up, so
+    the price never goes past the configured offset.
     """
     tick = min_tick if min_tick > 0 else 0.01
     if intent.action == "BUY":

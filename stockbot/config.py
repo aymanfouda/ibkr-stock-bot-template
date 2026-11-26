@@ -22,6 +22,7 @@ BAR_SECONDS: dict[str, int] = {
     "15 mins": 900, "20 mins": 1200, "30 mins": 1800, "1 hour": 3600,
 }
 ORDER_TYPES = ("LMT", "MKT")
+MAX_LIMIT_OFFSET_BPS = 500  # 5 %: anything further from the last price is almost certainly a typo
 SYMBOL_PATTERN = re.compile(r"^[A-Z][A-Z0-9.]{0,9}$")
 DURATION_PATTERN = re.compile(r"^\d+ [SDWMY]$")
 
@@ -148,7 +149,8 @@ def _validate(config: AppConfig) -> None:
         need(bool(SYMBOL_PATTERN.match(symbol)), f"trading.symbols: {symbol!r} is not an upper-case stock symbol")
     need(len(set(t.symbols)) == len(t.symbols), "trading.symbols contains duplicates")
     need(t.order_type in ORDER_TYPES, f"trading.order_type must be one of {', '.join(ORDER_TYPES)}")
-    need(t.limit_offset_bps >= 0, "trading.limit_offset_bps must be 0 or more")
+    need(abs(t.limit_offset_bps) <= MAX_LIMIT_OFFSET_BPS,
+         f"trading.limit_offset_bps must be between -{MAX_LIMIT_OFFSET_BPS} and {MAX_LIMIT_OFFSET_BPS}")
     need(t.order_timeout_sec >= 5, "trading.order_timeout_sec must be 5 or more")
     need(t.entry_cutoff_min_before_close >= 0, "trading.entry_cutoff_min_before_close must be 0 or more")
     need(t.dry_run or not c.readonly, "connection.readonly = true can only be used with trading.dry_run = true")

@@ -21,7 +21,7 @@ allow_live_account = false           # the bot refuses to run on a live account 
 dry_run = true                       # true = log orders, send nothing (also: --dry-run)
 what_if_in_dry_run = true            # dry run asks IBKR for the margin impact and commission of each order
 order_type = "LMT"                   # "LMT" or "MKT"
-limit_offset_bps = 5                 # LMT: buy at last price + 0.05 %, sell at last price - 0.05 %
+limit_offset_bps = 5                 # LMT: buy at last + 0.05 %, sell at last - 0.05 %; negative = passive order
 order_timeout_sec = 120              # cancel orders that are not filled after this many seconds
 act_on_startup_signal = false        # false = wait for the first crossover after start-up
 entry_cutoff_min_before_close = 15   # no new entries in the last 15 minutes of the session (exits allowed)

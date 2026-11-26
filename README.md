@@ -135,7 +135,7 @@ every value is checked before the bot connects:
 | `trading.symbols` | ["AAPL", "MSFT"] | US stocks to trade |
 | `trading.dry_run` | true | log orders instead of sending them |
 | `trading.allow_live_account` | false | the bot stops if it sees a live account |
-| `trading.order_type` | "LMT" | "LMT" (last price +/- `limit_offset_bps`) or "MKT" |
+| `trading.order_type` | "LMT" | "LMT" (last price +/- `limit_offset_bps`; a negative offset waits passively) or "MKT" |
 | `trading.order_timeout_sec` | 120 | cancel orders that are not filled by then |
 | `trading.entry_cutoff_min_before_close` | 15 | no new entries this close to the bell |
 | `risk.order_quantity` | 10 | shares held while the target is LONG |
