@@ -199,7 +199,7 @@ state/status.json                   written every few seconds: connection, posit
 state/control.json                  optional: {"paused": true} stops new orders
 ```
 
-The status file shows the account masked (`DU****422`), never the full id.
+The status file shows the account masked (`DU****123`), never the full id.
 
 ## Project layout
 

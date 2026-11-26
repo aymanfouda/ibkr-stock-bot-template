@@ -93,14 +93,14 @@ position shows the result.
 {
   "schema": 1, "bot": "stockbot", "version": "1.0.0", "pid": 12345, "running": true,
   "started_at": "2026-11-26T17:36:17+00:00", "updated_at": "2026-11-26T17:36:42+00:00",
-  "connection": "connected", "account": "DU****422", "paper": true,
+  "connection": "connected", "account": "DU****123", "paper": true,
   "dry_run": true, "paused": false, "strategy": "sma_cross(10, 30) on 5 mins bars",
   "orders_today": 0,
   "symbols": [{"symbol": "AAPL", "market": "closed, opens Fri 27 Nov 09:30 (US/Eastern)",
                "last_bar": "2026-11-25T20:55:00+00:00", "last_price": 355.57,
                "values": {"sma_fast": 354.711, "sma_slow": 354.9553}, "target": "FLAT",
                "armed": false, "position": 0.0, "working_order": null, "note": ""}],
-  "events": [{"time": "2026-11-26T17:36:20+00:00", "text": "Ready: account DU****422 (paper), 0 working order(s) of this bot found"}]
+  "events": [{"time": "2026-11-26T17:36:20+00:00", "text": "Ready: account DU****123 (paper), 0 working order(s) of this bot found"}]
 }
 ```
 

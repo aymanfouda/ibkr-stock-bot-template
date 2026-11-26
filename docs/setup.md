@@ -69,7 +69,7 @@ INFO  stockbot.bot: stockbot 1.0.0 | symbols AAPL, MSFT | sma_cross(10, 30) on 5
 INFO  stockbot.connection: Connected to 127.0.0.1:7497 (client id 101), server version 178
 INFO  stockbot.bot: AAPL: conId 265598, APPLE INC, min tick 0.01, market open until 16:00 (US/Eastern)
 INFO  stockbot.bot: AAPL: 390 bars loaded, last 2026-11-25T20:55:00+00:00 close 355.57
-INFO  stockbot.bot: Ready: account DU****422 (paper), 0 working order(s) of this bot found
+INFO  stockbot.bot: Ready: account DU****123 (paper), 0 working order(s) of this bot found
 INFO  stockbot.bot: AAPL: target FLAT at bar ... waiting for the next crossover before trading
 ```
 

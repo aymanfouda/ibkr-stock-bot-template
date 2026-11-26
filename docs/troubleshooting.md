@@ -56,4 +56,4 @@ on every connect.
 ## Getting help
 
 Open an issue with the log lines around the problem. The bot masks account ids in its own
-messages (`DU****422`); check the lines before posting anyway.
+messages (`DU****123`); check the lines before posting anyway.
