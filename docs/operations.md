@@ -9,6 +9,8 @@
   reconnect.
 - **IBKR servers unreachable from TWS** (codes 1100 / 1101 / 1102): logged; after 1101
   ("data lost") all subscriptions are requested again.
+- **Live bar feed dropped by the data farm** (code 10182, "Failed to request live updates"): TWS
+  stays connected but sends no more bars; the bot requests all data again.
 - **Holidays and half days**: taken from IBKR's trading sessions, refreshed every 6 hours.
 - **Disk and memory**: logs rotate and are cleaned up; in-memory data is trimmed.
 

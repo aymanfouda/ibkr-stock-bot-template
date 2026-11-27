@@ -10,7 +10,9 @@ Three kinds of trouble are handled:
 * the socket stays open but TWS stops answering: a heartbeat (``reqCurrentTime``) notices it and
   forces a reconnect;
 * TWS loses its own link to IBKR and reports code 1101 when it is back ("data lost"): the
-  ``on_ready`` callback runs again so every subscription is requested again.
+  ``on_ready`` callback runs again so every subscription is requested again;
+* a live bar subscription is dropped by the historical data farm (code 10182, "Failed to request
+  live updates"): TWS stays connected but sends no more bars, so ``on_ready`` runs again as well.
 """
 
 from __future__ import annotations
@@ -31,6 +33,7 @@ CODE_CLIENT_ID_IN_USE = 326
 CODE_CONNECTIVITY_LOST = 1100
 CODE_RESTORED_DATA_LOST = 1101
 CODE_RESTORED_DATA_KEPT = 1102
+CODE_LIVE_UPDATES_FAILED = 10182
 
 HEARTBEAT_TIMEOUT_SEC = 10.0
 
@@ -86,6 +89,7 @@ class ConnectionManager:
         self._settings = settings
         self._on_ready = on_ready
         self._resubscribe = asyncio.Event()
+        self._resubscribe_reason = ""
         self.state = "starting"
         self.connected_since: Optional[float] = None
         self.last_error = ""
@@ -170,8 +174,7 @@ class ConnectionManager:
                     break
                 if self._resubscribe.is_set():
                     self._resubscribe.clear()
-                    log.warning("TWS reconnected to IBKR with data loss (code %d); requesting all data again",
-                                CODE_RESTORED_DATA_LOST)
+                    log.warning("%s; requesting all data again", self._resubscribe_reason)
                     await self._on_ready()
                     continue
                 if not await self._heartbeat_ok():
@@ -197,6 +200,10 @@ class ConnectionManager:
         elif code == CODE_CONNECTIVITY_LOST:
             log.warning("TWS lost its connection to IBKR servers (code %d); waiting for it to recover", code)
         elif code == CODE_RESTORED_DATA_LOST:
+            self._resubscribe_reason = "TWS reconnected to IBKR with data loss (code %d)" % code
+            self._resubscribe.set()
+        elif code == CODE_LIVE_UPDATES_FAILED:
+            self._resubscribe_reason = "Live bar updates stopped (code %d, request %d)" % (code, req_id)
             self._resubscribe.set()
         elif code == CODE_RESTORED_DATA_KEPT:
             log.info("TWS connection to IBKR restored, data kept (code %d)", code)

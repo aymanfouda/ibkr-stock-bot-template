@@ -6,7 +6,7 @@
 |---|---|
 | `run_bot.py` | command line, config loading, logging set-up, stop signals, exit codes |
 | `stockbot/bot.py` | `TradingBot`: per-symbol state, bar handling, decisions, housekeeping, status file |
-| `stockbot/connection.py` | `ConnectionManager`: connect, heartbeat, reconnect forever, error codes 326 / 1100 / 1101 / 1102 |
+| `stockbot/connection.py` | `ConnectionManager`: connect, heartbeat, reconnect forever, error codes 326 / 1100 / 1101 / 1102 / 10182 |
 | `stockbot/market_hours.py` | `MarketCalendar`: sessions from IBKR contract details, open / close / next open |
 | `stockbot/strategy.py` | `Strategy` interface, `SmaCrossStrategy` demo |
 | `stockbot/risk.py` | `check_order`: the pre-trade checks |
@@ -28,7 +28,7 @@ stateDiagram-v2
     connecting --> waiting: refused / timeout
     waiting --> connecting: after 2 s, 5 s, 10 s, 10 s ...
     connected --> waiting: socket closed or heartbeat missed
-    connected --> connected: code 1101 (data lost) -> on_ready again
+    connected --> connected: code 1101 (data lost) or 10182 (live bars stopped) -> on_ready again
     connected --> [*]: Ctrl+C / SIGTERM
     connecting --> [*]: FatalError (live account, ambiguous symbol)
 ```

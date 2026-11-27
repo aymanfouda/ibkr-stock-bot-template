@@ -24,7 +24,7 @@ requests all data again after reconnecting.*
 - Connects to TWS or IB Gateway and **never gives up**: if TWS is closed, restarts or logs off at
   night, the bot waits 2 s, 5 s, 10 s and then every 10 s until it is back (also at start-up).
   A heartbeat catches a silent connection, and IBKR's "connectivity restored, data lost" message
-  (code 1101) makes it request all data again.
+  (code 1101) or a dropped live bar feed (code 10182) makes it request all data again.
 - Reads **trading hours from IBKR** (contract details), including holidays and half days, so it
   needs no holiday calendar of its own. It only sends orders while the market is open and takes
   no new entries in the last minutes of the session.
@@ -229,6 +229,13 @@ End to end against a TWS **paper** account (no mock broker):
 - Pause and resume through `control.json`, from a file edit and from the dashboard button.
 - Graceful stop (Ctrl+C and Ctrl+Break): clean disconnect and a final status file.
 - Invalid configs: clear messages and exit code 2.
+- Orders during US market hours (AAPL, 1 minute bars, passive limit 2% below the price): each order was
+  placed, cancelled by the bot after 60 s with nothing filled, and a 4th signal on the same day was
+  blocked by the daily order limit.
+- A live bar feed dropped by IBKR's data farm (code 10182) during a long run: found in this test; the
+  bot now requests its data again when it sees that code.
+
+![Order test on a paper account: three passive limit orders, each cancelled after 60 s, then the daily limit](docs/screenshots/bot_order_lifecycle.png)
 
 ## Documentation
 
